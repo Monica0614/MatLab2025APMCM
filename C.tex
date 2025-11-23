@@ -63,14 +63,7 @@
 \end{enumerate}
 
 本文结构安排如下：第二部分为数据处理和理论模型构建；第三至第七部分分别针对五项核心问题展开定量模拟分析；第八部分提出针对性的政策建议；第九部分总结研究结论。
-
-% -------------------------------
-% 5. 问题一：模型建立与求解
-% -------------------------------
-\section{问题一：模型建立与求解}
-
-为深入分析美国关税调整对中美巴阿四国大豆贸易格局的影响，本研究构建了“描述性统计分析 + 计量经济模型”的二维分析框架。首先，通过对贸易数据的描述性分析，把握四国大豆贸易的发展态势与特征；其次，建立多元线性回归模型与Armington模型，量化关税、价格等关键因素对贸易额和市场份额的影响，并预测不同政策情景下的市场演变趋势。
-
+\section{符号说明}
 \begin{table}[h!]
     \centering
     \caption{符号说明}
@@ -93,6 +86,15 @@
     \label{tab:symbols}
 \end{table}
 
+% -------------------------------
+% 5. 问题一：模型建立与求解
+% -------------------------------
+% -------------------------------
+\section{问题一：模型建立与求解}
+
+为深入分析美国关税调整对中美巴阿四国大豆贸易格局的影响，本研究构建了“描述性统计分析 + 计量经济模型”的二维分析框架。首先，通过对贸易数据的描述性分析，把握四国大豆贸易的发展态势与特征；其次，建立多元线性回归模型与Armington模型，量化关税、价格等关键因素对贸易额和市场份额的影响，并预测不同政策情景下的市场演变趋势。
+
+
 \subsection{模型建立}
 
 \subsubsection{多元线性回归模型}
@@ -106,16 +108,14 @@
 \begin{equation} \label{eq:armington}
     s_{i,t} = \frac{\alpha_i (P_{i,t})^{1-\sigma}}{\sum_{j=US,BR,ARG} \alpha_j (P_{j,t})^{1-\sigma}}
 \end{equation}
-通过历史数据校准模型参数后，可模拟不同关税情景下各国大豆在中国市场的份额与出口额变化。
 
 \subsection{数据分析}
-
-基于2020-2024年贸易数据，对中国与美、巴、阿的大豆贸易展开分析。
+通过对历史贸易数据进行参数校准，构建并运行Armington模型，可在假设不同关税政策情景（如维持现有关税、降低关税或完全取消关税）下，对美国、巴西和阿根廷三国大豆在中国市场的份额及出口额变化进行模拟分析。该模拟结果不仅反映了关税变动对贸易流向的直接影响，也揭示了不同供应国在价格竞争力和替代弹性方面的差异。
 
 \subsubsection{贸易额对比分析}
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.8\textwidth]{Figure_1.png}
+    \includegraphics[width=0.8\textwidth]{figures/Figure_1.png}
     \caption{中国从美国、巴西、阿根廷进口大豆额对比（2020-2025）}
     \label{fig:figure_1}
 \end{figure}
@@ -125,7 +125,7 @@
 \begin{figure}[h!]
     \centering
     \makebox[\textwidth][c]{%
-        \includegraphics[scale=0.8]{Figure_2.png}%
+        \includegraphics[scale=0.8]{figures/Figure_2.png}%
     }
     \caption{中国从美国、巴西、阿根廷进口大豆额变化趋势（2020-2025）}
     \label{fig:figure_2}
@@ -134,7 +134,7 @@
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.8\textwidth]{Figure_3.png}
+    \includegraphics[width=0.8\textwidth]{figures/Figure_3.png}
     \caption{中国从美国进口大豆额与关税税率变化关系（2020-2025）}
     \label{fig:figure_3}
 \end{figure}
@@ -143,14 +143,14 @@
 \subsubsection{市场份额动态演变}
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.8\textwidth]{Figure_4.png}
+    \includegraphics[width=0.8\textwidth]{figures/Figure_4.png}
     \caption{中国大豆进口市场份额变化（2020-2025）}
     \label{fig:figure_4}
 \end{figure}
 由图4可知，美国大豆在中国市场份额在2022年达到最高的0.4945，巴西在2024年达到0.3697，阿根廷则在2020年占据最高份额0.6722，此后逐年下降。
 
 \subsubsection{关税与贸易额关联性分析}
-通过多元线性回归模型分析关税、价格等因素对中国从美国大豆进口额的影响，回归结果如表1所示。
+通过多元线性回归模型分析关税、价格等因素对中国从美国大豆进口额的影响，回归结果如表2所示。
 
 \begin{table}[h!]
     \centering
@@ -169,14 +169,17 @@
     \end{tabular}
     \label{tab:regression_results}
 \end{table}
+模型拟合优度为 \(R^2 = 0.9984\)，说明模型解释力较强。具体回归结果分析如下：
 
-模型拟合优度 $R^2$ 为0.9984，说明模型解释力较强。从回归系数来看：
-- 美国大豆价格系数为正且在10\%水平上显著，表明在样本期内，价格上升时进口额也可能因需求刚性或其他因素而增加。
-- 关税税率系数为正但不显著，这与理论预期不符，可能是由于样本期较短或其他变量的干扰。
-- 美巴价格比系数为正，说明当美国大豆相对巴西大豆价格上升时，进口额反而增加，可能反映了美国大豆在特定时期的品质或供应优势。
+1. \textbf{美国大豆价格系数}为正且在 \(10\%\) 显著性水平上显著，表明在样本期内，价格上升时进口额也可能因需求刚性或其他因素而增加。
+
+2. \textbf{关税税率系数}为正但不显著，这与理论预期不符，可能是由于样本期较短或其他控制变量的干扰。
+
+3. \textbf{美巴价格比系数}为正，说明当美国大豆相对巴西大豆价格上升时，进口额反而增加，这可能反映了美国大豆在特定时期的品质或供应优势。
+
 
 \subsubsection{Armington模型模拟结果分析}
-通过Armington模型模拟不同关税情景下各国大豆在中国市场的份额与出口额变化，结果如表2所示。
+通过Armington模型模拟不同关税情景下各国大豆在中国市场的份额与出口额变化，结果如表3所示。
 
 \begin{table}[h!]
     \centering
@@ -210,58 +213,73 @@
     }
     \label{tab:armington_results}
 \end{table}
-
 模拟结果表明：
-- 关税对美国大豆出口具有显著保护作用：在所有年份，若取消关税，美国大豆在中国市场的份额将大幅下降，如2022年将从56.13\%降至2.25\%，出口额减少约145.6亿美元。
-- 关税取消将使阿根廷和巴西受益：阿根廷是最大受益者，其市场份额和出口额将显著增加；巴西也将获得一定的市场份额和出口额增长。
-- 贸易转移效应明显：关税政策导致贸易从效率较高的国家（如阿根廷）转向受保护的国家（如美国），取消关税后贸易将重新流向效率更高的供应国。
 
-\subsection{发展因素分析}
+1. \textbf{美国大豆出口受关税保护显著}：在所有年份，若取消关税，美国在中国市场的份额 \(s_{\text{US}}\) 将大幅下降。例如，2022年：
+\[
+s_{\text{US}}: 56.13\% \longrightarrow 2.25\%, \quad \text{出口额减少约 } 145.6 \text{ 亿美元}
+\]
+
+2. \textbf{阿根廷和巴西受益}：阿根廷为最大受益者，其市场份额和出口额显著增加；巴西也获得一定市场份额和出口额增长。
+
+3. \textbf{贸易转移效应}明显：关税政策导致贸易从效率较高的国家（如阿根廷）转向受保护的国家（如美国）；取消关税后，贸易重新流向效率更高的供应国。
+
+
+\subsection{大豆进口行为的经济驱动与政策效应分析}
 
 \subsubsection{数据收集}
 本研究的数据来源包括：2020-2024年大豆贸易数据（通过HS编码提取）、美国关税数据库、价格与关税历史记录等。
-
 \subsubsection{控制因素分析}
-- 回归分析解释：通过多元线性回归模型分析了美国大豆价格、关税、价格比对进口额的影响，结果表明价格是影响进口额的显著因素。
+
+为了探讨美国大豆进口的影响因素，本研究采用多种方法进行分析。
+
+首先，通过多元线性回归模型评估了美国大豆价格、关税及价格比对进口额的作用。回归结果表明，价格对进口额具有显著影响，而关税和价格比的作用较为复杂（见图~\ref{fig:figure_5}）。  
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.6\textwidth]{Figure_5.png}
-    \caption{多元线性回归模型回归系数柱状图}
+    \includegraphics[width=0.6\textwidth]{figures/Figure_5.png}
+    \caption{多元线性回归模型回归系数柱状图，显示价格、关税及价格比对进口额的影响程度}
     \label{fig:figure_5}
 \end{figure}
-- Armington分析：通过Armington模型分析了替代弹性$\sigma$、偏好参数$\alpha_i$对市场份额的影响，结果表明替代弹性较大，各国大豆之间的替代关系较强。
+
+其次，采用Armington模型分析了各国大豆的替代弹性 \(\sigma\) 和偏好参数 \(\alpha_i\) 对市场份额的影响。结果表明，替代弹性较大，说明各国大豆之间具有较强的可替代性（图~\ref{fig:figure_6}）。  
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.8\textwidth]{Figure_6.png}
-    \caption{Armington模型市场份额对比（实际、有/无关税情景）}
+    \includegraphics[width=0.8\textwidth]{figures/Figure_6.png}
+    \caption{Armington模型下市场份额对比分析（实际、有/无关税情景）}
     \label{fig:figure_6}
 \end{figure}
+
+此外，Armington模型还揭示了关税政策对出口额的影响，显示在有无关税的不同情景下，出口额存在显著差异（图~\ref{fig:figure_7}）。  
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.8\textwidth]{Figure_7.png}
-    \caption{Armington模型出口额对比（有关税与无关税）}
+    \includegraphics[width=0.8\textwidth]{figures/Figure_7.png}
+    \caption{Armington模型出口额对比分析（有关税与无关税）}
     \label{fig:figure_7}
 \end{figure}
 
+最后，对平均贸易转移效应进行分析，结果显示关税政策引起的市场份额变化明显，可见政策对贸易流向具有显著影响（图~\ref{fig:figure_8}）。  
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.6\textwidth]{Figure_8.png}
-    \caption{Armington模型平均贸易转移（份额变化）柱状图}
+    \includegraphics[width=0.6\textwidth]{figures/Figure_8.png}
+    \caption{Armington模型平均贸易转移分析（市场份额变化）}
     \label{fig:figure_8}
 \end{figure}
 
+
 \subsection{中国大豆产业发展预测}
-- 模拟结果与市场份额预测：基于Armington模型的模拟结果，预测了不同关税情景下各国大豆在中国市场的份额变化趋势。结果表明，若取消对美国大豆的关税，美国大豆的市场份额将显著下降，阿根廷和巴西的市场份额将显著上升。
+
+基于Armington模型的模拟结果，预测了不同关税情景下各国大豆在中国市场的份额变化趋势。结果显示，若取消对美国大豆的关税，美国大豆的市场份额将显著下降，而阿根廷和巴西的大豆市场份额将明显上升。这一预测直观反映了关税政策对进口结构的影响，以及贸易替代效应在大豆市场中的显著作用。
+
 
 \subsection{结果解释与政策建议}
 
-- 关税与价格对进口影响的量化验证：从回归系数图（简化模型）可见，关税每提高1\%，将对进口成本（以百万美元计）产生约1.15的正向影响；而美国大豆价格对进口成本的影响相对较小，系数约为0.09。这一量化结果直观体现了关税政策对大豆进口成本的显著作用，也侧面反映了价格因素在进口决策中的边际影响较弱，进一步佐证了大豆贸易的\textbf{政策敏感性与替代弹性特征}。
-- 取消对美关税的贸易效应再分析：结合回归系数与Armington模型模拟，若取消对美国大豆的关税，一方面将直接降低进口成本（关税系数的反向作用），但另一方面由于大豆贸易的高度可替代性，美国大豆的市场份额仍会因贸易转移效应显著下降，阿根廷和巴西的市场份额将显著上升。这表明关税政策的调整会同时作用于成本与贸易格局，需综合评估其影响。
-- 政策建议：
-    - 中国关注多元进口与成本优化，保障粮食安全：中国应继续深化与巴西、阿根廷等大豆出口国的合作，多元化进口来源以分散风险；同时，基于关税对进口成本的显著影响，可通过灵活的关税调节策略（如针对不同来源国的差异化关税安排）优化进口成本结构。此外，仍需大力推动国内大豆产业发展，提升自给率以筑牢粮食安全根基。
-    - 美国、巴西、阿根廷的差异化策略调整：美国需正视关税政策对其大豆出口成本和市场份额的双重影响，通过贸易协商稳定对华贸易关系；巴西和阿根廷则应抓住贸易转移的机遇，在提升大豆品质与供应链效率的同时，密切关注中国基于成本（关税）和多元供应策略的进口需求变化，精准调整出口布局以巩固市场份额。
-% -------------------------------
+1. \textbf{关税与价格对进口影响的量化验证}：从回归系数图（简化模型）可以看出，关税每提高1\%，将对进口成本（以百万美元计）产生约1.15的正向影响；而美国大豆价格对进口成本的影响相对较小，系数约为0.09。这一量化结果直观体现了关税政策对大豆进口成本的显著作用，同时说明价格因素在进口决策中边际影响相对有限，进一步佐证了大豆贸易的\textbf{政策敏感性与替代弹性特征}。
 
+2. \textbf{取消对美关税的贸易效应再分析}：结合回归系数与Armington模型模拟结果，若取消美国大豆关税，一方面将直接降低进口成本（体现关税系数的反向作用），另一方面由于大豆贸易高度可替代，美国大豆的市场份额仍会因贸易转移效应显著下降，而阿根廷和巴西的市场份额将明显上升。这表明关税政策调整会同时作用于成本与贸易格局，需要综合评估其影响。
+
+3. \textbf{政策建议}：  
+   首先，中国应关注进口多元化与成本优化，以保障粮食安全。具体而言，应继续深化与巴西、阿根廷等主要出口国的合作，分散供应风险；同时，考虑关税对进口成本的显著影响，可通过差异化关税安排优化进口成本结构。此外，应大力推动国内大豆产业发展，提高自给率，以增强粮食安全保障能力。  
+   其次，对于美国、巴西和阿根廷的出口策略，也应进行差异化调整。美国需充分认识关税政策对出口成本和市场份额的双重影响，通过贸易协商维持对华出口稳定；巴西和阿根廷则应抓住贸易转移带来的市场机遇，在提升大豆品质和供应链效率的同时，密切关注中国进口需求变化，结合成本与多元化采购策略精准调整出口布局，从而巩固并扩大市场份额。
 
 % -------------------------------
 \section{Problem 2: Supply Chain Reconstruction and Economic Impact Analysis under Tariff Shock}
@@ -287,7 +305,7 @@ Figure \ref{fig:fig2_1_en} illustrates the dynamic evolution of these three mode
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.9\textwidth]{Figure201.png}
+    \includegraphics[width=0.9\textwidth]{figures/Figure201.png}
     \caption{Market Structure Evolution under Nested CES Model (2015-2030)}
     \label{fig:fig2_1_en}
 \end{figure}
@@ -334,7 +352,7 @@ S^*(\tau) = \arg \min \{ TC_{JP}(\tau), TC_{MEX}, TC_{USA} \}
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.9\textwidth]{Figure202.png}
+    \includegraphics[width=0.9\textwidth]{figures/Figure202.png}
     \caption{Micro-decision Mechanism: Cost-Minimization Path Choice}
     \label{fig:fig2_2_en}
 \end{figure}
@@ -366,7 +384,7 @@ Where $\alpha$ is the pass-through rate (empirically $\approx 0.8$).
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.9\textwidth]{Figure203.png}
+    \includegraphics[width=0.9\textwidth]{figures/Figure203.png}
     \caption{Economic Transmission: Buffering Effect of Localization on Price}
     \label{fig:fig2_3_en}
 \end{figure}
@@ -494,7 +512,7 @@ The simulation confirms the robustness of Japanese automakers' \textbf{``Glocali
 % 图 9：进出口对比
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.8\textwidth]{Figure301.png}
+    \includegraphics[width=0.8\textwidth]{figures/Figure301.png}
     \caption{美国半导体进出口贸易额对比（2020--2025）}
     \label{fig12:semiconductor_trade_compare}
 \end{figure}
@@ -502,7 +520,7 @@ The simulation confirms the robustness of Japanese automakers' \textbf{``Glocali
 % 图 10：贸易差额变化
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.8\textwidth]{Figure302.png}
+    \includegraphics[width=0.8\textwidth]{figures/Figure302.png}
     \caption{美国半导体贸易差额分析（2020--2025）}
     \label{fig13:semiconductor_trade_balance}
 \end{figure}
@@ -510,7 +528,7 @@ The simulation confirms the robustness of Japanese automakers' \textbf{``Glocali
 % 图 11：进口额与关税关系
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.8\textwidth]{Figure303.png}
+    \includegraphics[width=0.8\textwidth]{figures/Figure303.png}
     \caption{美国半导体进口额与关税税率变化关系（2020--2025）}
     \label{fig14:semiconductor_tariff_relation}
 \end{figure}
@@ -583,14 +601,14 @@ R\textsuperscript{2} (Within) & 0.82 &  \\
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.75\textwidth]{Figure304.png}
+\includegraphics[width=0.75\textwidth]{figures/Figure304.png}
 \caption{不同政策情景下美国半导体出口额对比预测}
 \label{fig:scenario_export}
 \end{figure}
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.75\textwidth]{Figure305.png}
+\includegraphics[width=0.75\textwidth]{figures/Figure305.png}
 \caption{关键情景下进出口增长率动态变化}
 \label{fig:scenario_growth}
 \end{figure}
@@ -720,7 +738,7 @@ As shown in Figure \ref{fig:fig4_1_en}, the ``Rigidity Phase'' in the first 12 m
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.8\textwidth]{Figure401.png}
+    \includegraphics[width=0.8\textwidth]{figures/Figure401.png}
     \caption{Micro-foundation: Elasticity Evolution and Uncertainty Interval}
     \label{fig:fig4_1_en}
 \end{figure}
@@ -759,7 +777,7 @@ Figure \ref{fig:fig4_3_en} visually demonstrates the game described in Equation 
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.8\textwidth]{Figure402.png}
+    \includegraphics[width=0.8\textwidth]{figures/Figure402.png}
     \caption{Mechanism Decomposition: The Battle between Rate and Volume Effects}
     \label{fig:fig4_3_en}
 \end{figure}
@@ -770,7 +788,7 @@ Figure \ref{fig:fig4_2_en} illustrates the ``J-Curve'' characteristic of tariff 
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.8\textwidth]{Figure403.png}
+    \includegraphics[width=0.8\textwidth]{figures/Figure403.png}
     \caption{Macro-Prediction: Short-term Boom vs. Long-term Decay}
     \label{fig:fig4_2_en}
 \end{figure}
@@ -782,7 +800,7 @@ The current scenario (white dot) sits on the edge of the blue profitable zone. T
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.8\textwidth]{Figure404.png}
+    \includegraphics[width=0.8\textwidth]{figures/Figure404.png}
     \caption{Policy Sensitivity Heatmap: Identifying the Fiscal Safe Zone}
     \label{fig:fig4_4_en}
 \end{figure}
@@ -851,14 +869,14 @@ The model suggests that the tariff policy for Trump's second term is essentially
 基于回流得分模型，我们将六大行业分为三类：
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\textwidth]{Figure501.png}
+  \includegraphics[width=0.8\textwidth]{figures/Figure501.png}
   \caption{制造业回流潜力多维度分析（2020-2024）}
   \label{fig:reshoring_radar}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\textwidth]{Figure502.png}
+  \includegraphics[width=0.8\textwidth]{figures/Figure502.png}
   \caption{制造业回流指标热力图（2020-2024）}
   \label{fig:reshoring_heatmap}
 \end{figure}
@@ -891,14 +909,14 @@ The model suggests that the tariff policy for Trump's second term is essentially
 模型模拟显示，关税调整将触发双重冲击：
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\textwidth]{Figure503.png}
+  \includegraphics[width=0.8\textwidth]{figures/Figure503.png}
   \caption{宏观经济冲击动态：关税引发的滞胀风险}
   \label{fig:stagflation_trend}
 \end{figure}
 - **宏观滞胀风险**：关税推高原材料成本，导致CPI在5个月内升至1.9\%，同时GDP出现1.5\%的负向缺口。
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\textwidth]{Figure505.png}
+  \includegraphics[width=0.8\textwidth]{figures/Figure505.png}
   \caption{金融风险结构分解：特朗普风险指数（TRI）}
   \label{fig:tri_decomposition}
 \end{figure}
@@ -908,14 +926,14 @@ The model suggests that the tariff policy for Trump's second term is essentially
 基于迟滞效应模型，反制措施通过“抬高回流门槛”显著削弱关税政策效果：
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\textwidth]{Figure504.png}
+  \includegraphics[width=0.8\textwidth]{figures/Figure504.png}
   \caption{制造业回流迟滞效应分析（反制措施对关税阈值的影响）}
   \label{fig:hysteresis_bar}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\textwidth]{Figure506.png}
+  \includegraphics[width=0.8\textwidth]{figures/Figure506.png}
   \caption{制造业回流迟滞曲线：反制措施的阈值上移效应}
   \label{fig:hysteresis_curve}
 \end{figure}

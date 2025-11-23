@@ -1,84 +1,85 @@
 \contentsline {section}{\numberline {1}Introduction}{1}{}%
-\contentsline {section}{\numberline {2}问题一：模型建立与求解}{1}{}%
-\contentsline {subsection}{\numberline {2\,.\,1}模型建立}{1}{}%
-\contentsline {subsubsection}{\numberline {2\,.\,1\,.\,1}多元线性回归模型}{1}{}%
-\contentsline {subsubsection}{\numberline {2\,.\,1\,.\,2}Armington模型}{2}{}%
-\contentsline {subsection}{\numberline {2\,.\,2}数据分析}{2}{}%
-\contentsline {subsubsection}{\numberline {2\,.\,2\,.\,1}贸易额对比分析}{2}{}%
-\contentsline {subsubsection}{\numberline {2\,.\,2\,.\,2}贸易趋势变化分析}{2}{}%
-\contentsline {subsubsection}{\numberline {2\,.\,2\,.\,3}市场份额动态演变}{3}{}%
-\contentsline {subsubsection}{\numberline {2\,.\,2\,.\,4}关税与贸易额关联性分析}{3}{}%
-\contentsline {subsubsection}{\numberline {2\,.\,2\,.\,5}Armington模型模拟结果分析}{3}{}%
-\contentsline {subsection}{\numberline {2\,.\,3}发展因素分析}{4}{}%
-\contentsline {subsubsection}{\numberline {2\,.\,3\,.\,1}数据收集}{4}{}%
-\contentsline {subsubsection}{\numberline {2\,.\,3\,.\,2}控制因素分析}{5}{}%
-\contentsline {subsection}{\numberline {2\,.\,4}中国大豆产业发展预测}{5}{}%
-\contentsline {subsection}{\numberline {2\,.\,5}结果解释与政策建议}{7}{}%
-\contentsline {section}{\numberline {3}Problem 2: Supply Chain Reconstruction and Economic Impact Analysis under Tariff Shock}{7}{}%
-\contentsline {subsection}{\numberline {3\,.\,1}Problem Restatement \& Analytical Framework}{7}{}%
-\contentsline {subsection}{\numberline {3\,.\,2}Status Quo: The Tri-modal Supply Structure}{8}{}%
-\contentsline {subsection}{\numberline {3\,.\,3}Theoretical Highlight: The Nested CES-Armington Model}{8}{}%
-\contentsline {subsubsection}{\numberline {3\,.\,3\,.\,1}The Armington Assumption}{8}{}%
-\contentsline {subsubsection}{\numberline {3\,.\,3\,.\,2}The Price Index \& Transmission Equation}{9}{}%
-\contentsline {subsection}{\numberline {3\,.\,4}Micro-Foundation: Cost-Minimization and Tariff Jumping}{9}{}%
-\contentsline {subsection}{\numberline {3\,.\,5}Macro-Analysis: Impact on Trade and Industry}{9}{}%
-\contentsline {subsubsection}{\numberline {3\,.\,5\,.\,1}On US-Japan Trade: From ``Trade'' to ``Investment''}{9}{}%
-\contentsline {subsubsection}{\numberline {3\,.\,5\,.\,2}On Import Structure: Near-shoring}{10}{}%
-\contentsline {subsubsection}{\numberline {3\,.\,5\,.\,3}On US Auto Industry: The ``Protection-Efficiency'' Trade-off}{10}{}%
-\contentsline {subsection}{\numberline {3\,.\,6}Economic Transmission: The Buffering Effect}{10}{}%
-\contentsline {subsection}{\numberline {3\,.\,7}Conclusion: Evaluation of Non-Tariff Strategies}{11}{}%
-\contentsline {section}{\numberline {4}问题三：美国关税政策对半导体产业及贸易影响的模型分析}{11}{}%
-\contentsline {subsection}{\numberline {4\,.\,1}模型建立}{11}{}%
-\contentsline {subsubsection}{\numberline {4\,.\,1\,.\,1}数据预处理与探索性分析（Data Preprocessing \& EDA）}{11}{}%
-\contentsline {subsubsection}{\numberline {4\,.\,1\,.\,2}计量经济学模型（Econometric Models）}{12}{}%
+\contentsline {section}{\numberline {2}符号说明}{1}{}%
+\contentsline {section}{\numberline {3}问题一：模型建立与求解}{1}{}%
+\contentsline {subsection}{\numberline {3\,.\,1}模型建立}{2}{}%
+\contentsline {subsubsection}{\numberline {3\,.\,1\,.\,1}多元线性回归模型}{2}{}%
+\contentsline {subsubsection}{\numberline {3\,.\,1\,.\,2}Armington模型}{2}{}%
+\contentsline {subsection}{\numberline {3\,.\,2}数据分析}{2}{}%
+\contentsline {subsubsection}{\numberline {3\,.\,2\,.\,1}贸易额对比分析}{2}{}%
+\contentsline {subsubsection}{\numberline {3\,.\,2\,.\,2}贸易趋势变化分析}{3}{}%
+\contentsline {subsubsection}{\numberline {3\,.\,2\,.\,3}市场份额动态演变}{3}{}%
+\contentsline {subsubsection}{\numberline {3\,.\,2\,.\,4}关税与贸易额关联性分析}{3}{}%
+\contentsline {subsubsection}{\numberline {3\,.\,2\,.\,5}Armington模型模拟结果分析}{4}{}%
+\contentsline {subsection}{\numberline {3\,.\,3}大豆进口行为的经济驱动与政策效应分析}{5}{}%
+\contentsline {subsubsection}{\numberline {3\,.\,3\,.\,1}数据收集}{5}{}%
+\contentsline {subsubsection}{\numberline {3\,.\,3\,.\,2}控制因素分析}{5}{}%
+\contentsline {subsection}{\numberline {3\,.\,4}中国大豆产业发展预测}{7}{}%
+\contentsline {subsection}{\numberline {3\,.\,5}结果解释与政策建议}{7}{}%
+\contentsline {section}{\numberline {4}Problem 2: Supply Chain Reconstruction and Economic Impact Analysis under Tariff Shock}{8}{}%
+\contentsline {subsection}{\numberline {4\,.\,1}Problem Restatement \& Analytical Framework}{8}{}%
+\contentsline {subsection}{\numberline {4\,.\,2}Status Quo: The Tri-modal Supply Structure}{8}{}%
+\contentsline {subsection}{\numberline {4\,.\,3}Theoretical Highlight: The Nested CES-Armington Model}{9}{}%
+\contentsline {subsubsection}{\numberline {4\,.\,3\,.\,1}The Armington Assumption}{9}{}%
+\contentsline {subsubsection}{\numberline {4\,.\,3\,.\,2}The Price Index \& Transmission Equation}{9}{}%
+\contentsline {subsection}{\numberline {4\,.\,4}Micro-Foundation: Cost-Minimization and Tariff Jumping}{10}{}%
+\contentsline {subsection}{\numberline {4\,.\,5}Macro-Analysis: Impact on Trade and Industry}{10}{}%
+\contentsline {subsubsection}{\numberline {4\,.\,5\,.\,1}On US-Japan Trade: From ``Trade'' to ``Investment''}{10}{}%
+\contentsline {subsubsection}{\numberline {4\,.\,5\,.\,2}On Import Structure: Near-shoring}{11}{}%
+\contentsline {subsubsection}{\numberline {4\,.\,5\,.\,3}On US Auto Industry: The ``Protection-Efficiency'' Trade-off}{11}{}%
+\contentsline {subsection}{\numberline {4\,.\,6}Economic Transmission: The Buffering Effect}{11}{}%
+\contentsline {subsection}{\numberline {4\,.\,7}Conclusion: Evaluation of Non-Tariff Strategies}{12}{}%
+\contentsline {section}{\numberline {5}问题三：美国关税政策对半导体产业及贸易影响的模型分析}{12}{}%
+\contentsline {subsection}{\numberline {5\,.\,1}模型建立}{12}{}%
+\contentsline {subsubsection}{\numberline {5\,.\,1\,.\,1}数据预处理与探索性分析（Data Preprocessing \& EDA）}{12}{}%
+\contentsline {subsubsection}{\numberline {5\,.\,1\,.\,2}计量经济学模型（Econometric Models）}{12}{}%
 \contentsline {paragraph}{双向固定效应模型（Two-way Fixed Effects Model）}{12}{}%
-\contentsline {paragraph}{双重差分模型（Difference-in-Differences, DID）}{12}{}%
-\contentsline {subsubsection}{\numberline {4\,.\,1\,.\,3}系统动力学模拟模型（System Dynamics, SD）}{12}{}%
-\contentsline {subsection}{\numberline {4\,.\,2}模型求解与结果分析}{13}{}%
-\contentsline {subsubsection}{\numberline {4\,.\,2\,.\,1}数据探索性分析结果}{13}{}%
-\contentsline {subsection}{\numberline {4\,.\,3} 计量经济学模型求解结果}{14}{}%
-\contentsline {subsubsection}{\numberline {4\,.\,3\,.\,1}双向固定效应模型结果}{14}{}%
+\contentsline {paragraph}{双重差分模型（Difference-in-Differences, DID）}{13}{}%
+\contentsline {subsubsection}{\numberline {5\,.\,1\,.\,3}系统动力学模拟模型（System Dynamics, SD）}{13}{}%
+\contentsline {subsection}{\numberline {5\,.\,2}模型求解与结果分析}{13}{}%
+\contentsline {subsubsection}{\numberline {5\,.\,2\,.\,1}数据探索性分析结果}{13}{}%
+\contentsline {subsection}{\numberline {5\,.\,3} 计量经济学模型求解结果}{14}{}%
+\contentsline {subsubsection}{\numberline {5\,.\,3\,.\,1}双向固定效应模型结果}{14}{}%
 \contentsline {paragraph}{基准回归结果分析.}{14}{}%
-\contentsline {subsubsection}{\numberline {4\,.\,3\,.\,2}双重差分模型（DID）结果}{14}{}%
-\contentsline {paragraph}{DID 模型结果分析.}{14}{}%
-\contentsline {subsection}{\numberline {4\,.\,4}系统动力学模拟结果分析}{15}{}%
-\contentsline {subsubsection}{\numberline {4\,.\,4\,.\,1}情景对比分析}{15}{}%
-\contentsline {subsubsection}{\numberline {4\,.\,4\,.\,2}综合评估}{16}{}%
-\contentsline {subsection}{\numberline {4\,.\,5}结论与政策建议}{16}{}%
-\contentsline {subsubsection}{\numberline {4\,.\,5\,.\,1}主要结论}{16}{}%
-\contentsline {subsubsection}{\numberline {4\,.\,5\,.\,2}政策建议}{16}{}%
-\contentsline {section}{\numberline {5}Problem 4: Dynamic Time-Varying Elasticity Revenue Model and Term Prediction}{17}{}%
-\contentsline {subsection}{\numberline {5\,.\,1}Problem Restatement and Framework}{17}{}%
-\contentsline {subsection}{\numberline {5\,.\,2}Model Assumptions and Notations}{17}{}%
-\contentsline {subsubsection}{\numberline {5\,.\,2\,.\,1}Notations}{17}{}%
-\contentsline {subsection}{\numberline {5\,.\,3}Model Construction}{18}{}%
-\contentsline {subsubsection}{\numberline {5\,.\,3\,.\,1}Micro-Foundation: Nonlinear Evolution of Elasticity}{18}{}%
-\contentsline {subsubsection}{\numberline {5\,.\,3\,.\,2}Dynamic Import Demand Equation}{18}{}%
-\contentsline {subsubsection}{\numberline {5\,.\,3\,.\,3}Fiscal Net Impact Decomposition}{19}{}%
-\contentsline {subsection}{\numberline {5\,.\,4}Simulation Results and Analysis}{19}{}%
-\contentsline {subsubsection}{\numberline {5\,.\,4\,.\,1}Mechanism Decomposition: Rate Effect vs. Volume Effect}{19}{}%
-\contentsline {subsubsection}{\numberline {5\,.\,4\,.\,2}Fiscal Illusion and the Cliff}{19}{}%
-\contentsline {subsubsection}{\numberline {5\,.\,4\,.\,3}Policy Boundary: Heatmap Analysis}{20}{}%
-\contentsline {subsection}{\numberline {5\,.\,5}Conclusion and Recommendations}{22}{}%
-\contentsline {subsection}{\numberline {5\,.\,6}模型构建与核心公式}{22}{}%
-\contentsline {subsubsection}{\numberline {5\,.\,6\,.\,1}制造业回流得分模型}{22}{}%
-\contentsline {subsubsection}{\numberline {5\,.\,6\,.\,2}迟滞效应阈值模型}{22}{}%
-\contentsline {subsubsection}{\numberline {5\,.\,6\,.\,3}特朗普风险指数（TRI）模型}{23}{}%
-\contentsline {subsection}{\numberline {5\,.\,7}核心分析结果}{23}{}%
-\contentsline {subsubsection}{\numberline {5\,.\,7\,.\,1}1. 制造业回流潜力评估}{23}{}%
-\contentsline {subsubsection}{\numberline {5\,.\,7\,.\,2}2. 宏观经济与金融风险传导}{23}{}%
-\contentsline {subsubsection}{\numberline {5\,.\,7\,.\,3}3. 反制措施对政策效果的影响}{24}{}%
-\contentsline {subsection}{\numberline {5\,.\,8}结论与政策启示}{25}{}%
-\contentsline {section}{\numberline {6}Conclusions}{26}{}%
-\contentsline {subsection}{\numberline {6\,.\,1}Conclusions of the problem}{26}{}%
-\contentsline {subsection}{\numberline {6\,.\,2}Methods used in our models}{27}{}%
-\contentsline {subsection}{\numberline {6\,.\,3}Applications of our models}{27}{}%
-\contentsline {section}{\numberline {7}Further Work}{27}{}%
-\contentsline {subsection}{\numberline {7\,.\,1}Another model}{27}{}%
-\contentsline {subsubsection}{\numberline {7\,.\,1\,.\,1}The limitations of queuing theory}{27}{}%
-\contentsline {subsubsection}{\numberline {7\,.\,1\,.\,2}}{27}{}%
-\contentsline {subsubsection}{\numberline {7\,.\,1\,.\,3}}{27}{}%
-\contentsline {subsubsection}{\numberline {7\,.\,1\,.\,4}}{27}{}%
-\contentsline {section}{\numberline {8}References}{27}{}%
-\contentsline {section}{\numberline {9}Appendix}{29}{}%
+\contentsline {subsubsection}{\numberline {5\,.\,3\,.\,2}双重差分模型（DID）结果}{15}{}%
+\contentsline {paragraph}{DID 模型结果分析.}{15}{}%
+\contentsline {subsection}{\numberline {5\,.\,4}系统动力学模拟结果分析}{15}{}%
+\contentsline {subsubsection}{\numberline {5\,.\,4\,.\,1}情景对比分析}{16}{}%
+\contentsline {subsubsection}{\numberline {5\,.\,4\,.\,2}综合评估}{16}{}%
+\contentsline {subsection}{\numberline {5\,.\,5}结论与政策建议}{17}{}%
+\contentsline {subsubsection}{\numberline {5\,.\,5\,.\,1}主要结论}{17}{}%
+\contentsline {subsubsection}{\numberline {5\,.\,5\,.\,2}政策建议}{17}{}%
+\contentsline {section}{\numberline {6}Problem 4: Dynamic Time-Varying Elasticity Revenue Model and Term Prediction}{18}{}%
+\contentsline {subsection}{\numberline {6\,.\,1}Problem Restatement and Framework}{18}{}%
+\contentsline {subsection}{\numberline {6\,.\,2}Model Assumptions and Notations}{18}{}%
+\contentsline {subsubsection}{\numberline {6\,.\,2\,.\,1}Notations}{18}{}%
+\contentsline {subsection}{\numberline {6\,.\,3}Model Construction}{18}{}%
+\contentsline {subsubsection}{\numberline {6\,.\,3\,.\,1}Micro-Foundation: Nonlinear Evolution of Elasticity}{19}{}%
+\contentsline {subsubsection}{\numberline {6\,.\,3\,.\,2}Dynamic Import Demand Equation}{19}{}%
+\contentsline {subsubsection}{\numberline {6\,.\,3\,.\,3}Fiscal Net Impact Decomposition}{20}{}%
+\contentsline {subsection}{\numberline {6\,.\,4}Simulation Results and Analysis}{20}{}%
+\contentsline {subsubsection}{\numberline {6\,.\,4\,.\,1}Mechanism Decomposition: Rate Effect vs. Volume Effect}{20}{}%
+\contentsline {subsubsection}{\numberline {6\,.\,4\,.\,2}Fiscal Illusion and the Cliff}{20}{}%
+\contentsline {subsubsection}{\numberline {6\,.\,4\,.\,3}Policy Boundary: Heatmap Analysis}{20}{}%
+\contentsline {subsection}{\numberline {6\,.\,5}Conclusion and Recommendations}{22}{}%
+\contentsline {subsection}{\numberline {6\,.\,6}模型构建与核心公式}{22}{}%
+\contentsline {subsubsection}{\numberline {6\,.\,6\,.\,1}制造业回流得分模型}{22}{}%
+\contentsline {subsubsection}{\numberline {6\,.\,6\,.\,2}迟滞效应阈值模型}{22}{}%
+\contentsline {subsubsection}{\numberline {6\,.\,6\,.\,3}特朗普风险指数（TRI）模型}{23}{}%
+\contentsline {subsection}{\numberline {6\,.\,7}核心分析结果}{23}{}%
+\contentsline {subsubsection}{\numberline {6\,.\,7\,.\,1}1. 制造业回流潜力评估}{23}{}%
+\contentsline {subsubsection}{\numberline {6\,.\,7\,.\,2}2. 宏观经济与金融风险传导}{23}{}%
+\contentsline {subsubsection}{\numberline {6\,.\,7\,.\,3}3. 反制措施对政策效果的影响}{24}{}%
+\contentsline {subsection}{\numberline {6\,.\,8}结论与政策启示}{25}{}%
+\contentsline {section}{\numberline {7}Conclusions}{26}{}%
+\contentsline {subsection}{\numberline {7\,.\,1}Conclusions of the problem}{26}{}%
+\contentsline {subsection}{\numberline {7\,.\,2}Methods used in our models}{27}{}%
+\contentsline {subsection}{\numberline {7\,.\,3}Applications of our models}{27}{}%
+\contentsline {section}{\numberline {8}Further Work}{27}{}%
+\contentsline {subsection}{\numberline {8\,.\,1}Another model}{27}{}%
+\contentsline {subsubsection}{\numberline {8\,.\,1\,.\,1}The limitations of queuing theory}{27}{}%
+\contentsline {subsubsection}{\numberline {8\,.\,1\,.\,2}}{27}{}%
+\contentsline {subsubsection}{\numberline {8\,.\,1\,.\,3}}{27}{}%
+\contentsline {subsubsection}{\numberline {8\,.\,1\,.\,4}}{27}{}%
+\contentsline {section}{\numberline {9}References}{27}{}%
+\contentsline {section}{\numberline {10}Appendix}{29}{}%
 \contentsfinish 
