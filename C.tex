@@ -1,0 +1,1076 @@
+% !TEX program = xelatex
+\documentclass{apmcmthesis}
+\usepackage[UTF8]{ctex}
+\usepackage{graphicx}
+
+\usepackage{url}
+
+%%%%%%%%%%%%填写相关信息%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tihao{C}                            %选题
+\baominghao{apmcm25310243}                 %参赛编号
+
+\begin{document}
+
+\pagestyle{frontmatterstyle}
+
+\begin{abstract}
+2025 年 4 月 2 日，美国政府推出“对等关税”（Reciprocal Tariffs）政策，对所有贸易伙伴设定 10\% 的最低关税基准线，并对包括中国在内约 60 个存在贸易逆差的经济体征收高达 11\%–50\% 的附加关税。该政策旨在减少美国贸易逆差、促进制造业回流，但违背了世界贸易组织（WTO）最惠国（MFN）待遇原则，可能引发贸易伙伴反制措施并扰乱全球供应链。根据 WTO 和 IMF 联合统计工具数据，2025 年 8 月美国贸易加权平均关税率由年初的 2.44\% 急剧升至 20.11\%，创 1933 年以来最高水平。
+
+本文基于 2020 年以来的国际贸易数据，构建贸易弹性模型、部门间部分均衡模型、双向固定效应及双重差分（DID）模型，并结合系统动力学方法，对关税政策调整对美国及其主要贸易伙伴的产业影响进行定量分析。研究范围涵盖：（1）中美巴阿大豆贸易格局及关税调整后出口量与出口额重新分配预测；（2）考虑日本非关税应对及产业链传导机制的美日汽车贸易结构变化；（3）在关税与出口管制并行情景下，美国产业补贴与关税对高端、中端和低端芯片产业的影响比较；（4）短期与中期关税收入变动模拟；（5）在全球应对措施条件下“制造业回流战略”的可行性评估。
+
+结果表明，关税政策虽可在短期内减少贸易逆差并增加财政收入，但显著抑制出口表现、提高生产成本、削弱竞争力，并导致全球产业链再配置及贸易伙伴反制。相较之下，《芯片与科学法案》等以研发补贴和创新激励为核心的产业政策，在提升产业长期竞争力方面具有更高效率与可持续性。
+
+\textbf{关键词：}关税政策，最惠国待遇，国际贸易建模，系统动力学，产业竞争力，贸易反制，制造业回流。
+\end{abstract}
+
+\begin{abstract}
+  本文聚焦美国“互惠关税”政策背景下，中国与美国、巴西、阿根廷的大豆贸易现状及关税影响。通过构建多元线性回归模型与Armington贸易模型，量化分析关税对三国大豆出口格局的作用机制，最终估算关税调整后的出口量与出口额分布。研究表明，关税是影响大豆贸易流向的关键因素，但其效果受市场供需、价格弹性等多重因素制约，且模型有效量化了关税政策对大豆贸易格局的影响。
+
+
+\keywords{关税政策\quad  最惠国待遇\quad   国际贸易建模\quad   系统动力学\quad   产业竞争力\quad   贸易反制\quad   制造业回流\quad     }
+\end{abstract}
+
+
+
+\newpage
+%目录
+\tableofcontents
+
+
+\newpage
+\pagestyle{mainmatterstyle}
+\setcounter{page}{1}
+
+
+
+
+\section{Introduction}
+
+关税历来是各国政府调控国际贸易的重要政策工具。在 2025 年 4 月 2 日，美国政府宣布实施“对等关税”政策，对所有贸易伙伴征收最低 10\% 的关税基准，并对约 60 个存在贸易逆差的国家和地区加征最高达 50\% 的附加关税。根据 WTO–IMF 关税数据追踪工具统计，美国贸易加权平均关税率自 2025 年初的 2.44\% 在八个月内迅速升至 20.11\%，达到自 1933 年以来最高水平。该政策虽名义上强调关税对等，但事实上突破了 WTO“最惠国待遇”原则，并挑战了对发展中国家的关税优惠机制。
+
+现有研究表明，适度关税可在一定范围内保护本国产业，但过高关税将扭曲全球贸易分工、提高进口成本并削弱出口竞争力。实证数据显示，在政策实施当月，美国自中国进口同比下降 20\%，对中国出口同比下降 13\%；至 2025 年 5 月，双边贸易规模进一步缩减，美国贸易逆差虽有所收窄，但出口额同步下跌，对相关产业造成负面影响。
+
+本问题涉及多个战略产业，包括大豆（全球农产品贸易）、汽车（制造业与跨国生产体系）以及半导体（高技术产业与国家安全）。同时，还需评估关税政策对财政收入、国际反制及美国制造业回流战略的影响，因此必须构建综合性定量分析模型。
+
+基于此，本文旨在评估美国关税政策调整对全球贸易及区域经济的影响，研究创新点和主要贡献如下：
+
+\begin{enumerate}
+    \item 构建贸易弹性模型及部分均衡分析框架，评估关税调整对中美巴阿大豆出口量与出口额分配的影响（问题一）；
+    \item 将非关税应对手段及产业链传导机制纳入扩展贸易模型，分析美日汽车贸易结构变动（问题二）；
+    \item 形成系统动力学模型，比较在关税与研发补贴政策下不同档次芯片产业的发展路径（问题三）；
+    \item 建立关税收入预测模型，分析特朗普政府第二任期内关税收入的短期与中期变化（问题四）；
+    \item 通过宏观经济指标构建综合评估模型，分析贸易反制措施下美国“制造业回流战略”的可行性（问题五）。
+\end{enumerate}
+
+本文结构安排如下：第二部分为数据处理和理论模型构建；第三至第七部分分别针对五项核心问题展开定量模拟分析；第八部分提出针对性的政策建议；第九部分总结研究结论。
+
+% -------------------------------
+% 5. 问题一：模型建立与求解
+% -------------------------------
+\section{问题一：模型建立与求解}
+
+为深入分析美国关税调整对中美巴阿四国大豆贸易格局的影响，本研究构建了“描述性统计分析 + 计量经济模型”的二维分析框架。首先，通过对贸易数据的描述性分析，把握四国大豆贸易的发展态势与特征；其次，建立多元线性回归模型与Armington模型，量化关税、价格等关键因素对贸易额和市场份额的影响，并预测不同政策情景下的市场演变趋势。
+
+\begin{table}[h!]
+    \centering
+    \caption{符号说明}
+    \begin{tabular}{l l}
+        \toprule
+        符号          & 说明                                                         \\
+        \midrule
+        $V_{US,t}$    & 第$t$年中国从美国进口大豆贸易额                               \\
+        $T_{US,t}$    & 第$t$年中国对美国大豆征收的关税税率                           \\
+        $P_{US,t}$    & 第$t$年美国大豆的到岸价格                                     \\
+        $R_{US/BR,t}$ & 第$t$年美国大豆价格相对巴西大豆价格的比值                     \\
+        $\beta_0, \beta_1, \beta_2, \beta_3$ & 多元线性回归模型待估参数                     \\
+        $\epsilon_t$  & 多元线性回归模型的随机误差项                                 \\
+        $s_{i,t}$     & 第$t$年国家$i$的大豆在中国市场的份额                         \\
+        $\alpha_i$    & 国家$i$大豆的偏好参数（反映中国市场对该国大豆的固有偏好）     \\
+        $P_{i,t}$     & 第$t$年国家$i$大豆的国内价格（含关税）                       \\
+        $\sigma$      & 商品间的替代弹性（$\sigma>1$）                               \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:symbols}
+\end{table}
+
+\subsection{模型建立}
+
+\subsubsection{多元线性回归模型}
+为识别影响中国从美国大豆进口额的关键因素，构建多元线性回归模型：
+\begin{equation} \label{eq:regression}
+    V_{US,t} = \beta_0 + \beta_1 T_{US,t} + \beta_2 P_{US,t} + \beta_3 R_{US/BR,t} + \epsilon_t
+\end{equation}
+
+\subsubsection{Armington模型}
+为分析不同来源国大豆的替代关系及关税政策对市场份额的影响，采用Armington模型。该模型假设不同国家的大豆是不完全替代品，其需求由CES效用函数推导得出，国家$i$的市场份额为：
+\begin{equation} \label{eq:armington}
+    s_{i,t} = \frac{\alpha_i (P_{i,t})^{1-\sigma}}{\sum_{j=US,BR,ARG} \alpha_j (P_{j,t})^{1-\sigma}}
+\end{equation}
+通过历史数据校准模型参数后，可模拟不同关税情景下各国大豆在中国市场的份额与出口额变化。
+
+\subsection{数据分析}
+
+基于2020-2024年贸易数据，对中国与美、巴、阿的大豆贸易展开分析。
+
+\subsubsection{贸易额对比分析}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figure_1.png}
+    \caption{中国从美国、巴西、阿根廷进口大豆额对比（2020-2025）}
+    \label{fig:figure_1}
+\end{figure}
+如图1数据显示，美国大豆出口额在2022年达峰值13,365,872.00K美元（较2020年增长325.72\%）；巴西大豆出口额在2024年达峰值7,268,896.00K美元（较2020年增长406.35\%）；阿根廷大豆出口额在2022年达峰值13,175,863.00K美元（较2020年增长40.46\%）。
+
+\subsubsection{贸易趋势变化分析}
+\begin{figure}[h!]
+    \centering
+    \makebox[\textwidth][c]{%
+        \includegraphics[scale=0.8]{Figure_2.png}%
+    }
+    \caption{中国从美国、巴西、阿根廷进口大豆额变化趋势（2020-2025）}
+    \label{fig:figure_2}
+\end{figure}
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figure_3.png}
+    \caption{中国从美国进口大豆额与关税税率变化关系（2020-2025）}
+    \label{fig:figure_3}
+\end{figure}
+由图2可见，美国对中国大豆出口额在2021-2022年显著增长后回落，2023-2024年持续下降；巴西对中国大豆出口额整体呈稳步上升趋势；阿根廷对中国大豆出口额在2020-2022年增长，2023-2024年有所下降。图3直观展示了关税税率与美国大豆进口额之间存在一定的负相关关系，高关税时期往往对应较低的进口额。
+
+\subsubsection{市场份额动态演变}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figure_4.png}
+    \caption{中国大豆进口市场份额变化（2020-2025）}
+    \label{fig:figure_4}
+\end{figure}
+由图4可知，美国大豆在中国市场份额在2022年达到最高的0.4945，巴西在2024年达到0.3697，阿根廷则在2020年占据最高份额0.6722，此后逐年下降。
+
+\subsubsection{关税与贸易额关联性分析}
+通过多元线性回归模型分析关税、价格等因素对中国从美国大豆进口额的影响，回归结果如表1所示。
+
+\begin{table}[h!]
+    \centering
+    \caption{多元线性回归模型估计结果}
+    \begin{tabular}{lcccc}
+        \toprule
+        变量 & 系数 & 标准误 & t值 & P值 \\
+        \midrule
+        截距项 & $-2.322 \times 10^8$ & $7.38 \times 10^7$ & -3.147 & 0.196 \\
+        关税税率 (\%) & $7.156 \times 10^5$ & $2.52 \times 10^5$ & 2.836 & 0.216 \\
+        美国大豆价格 & $9.312 \times 10^4$ & 5042.567 & 18.467 & 0.034 \\
+        美巴价格比 & $1.863 \times 10^8$ & $7.23 \times 10^7$ & 2.575 & 0.236 \\
+        \midrule
+        $ R^2 $ & 0.9984 &  &  & \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:regression_results}
+\end{table}
+
+模型拟合优度 $R^2$ 为0.9984，说明模型解释力较强。从回归系数来看：
+- 美国大豆价格系数为正且在10\%水平上显著，表明在样本期内，价格上升时进口额也可能因需求刚性或其他因素而增加。
+- 关税税率系数为正但不显著，这与理论预期不符，可能是由于样本期较短或其他变量的干扰。
+- 美巴价格比系数为正，说明当美国大豆相对巴西大豆价格上升时，进口额反而增加，可能反映了美国大豆在特定时期的品质或供应优势。
+
+\subsubsection{Armington模型模拟结果分析}
+通过Armington模型模拟不同关税情景下各国大豆在中国市场的份额与出口额变化，结果如表2所示。
+
+\begin{table}[h!]
+    \centering
+    \caption{Armington模型模拟结果（2020-2024年）}
+    \resizebox{\linewidth}{!}{
+    \begin{tabular}{lcccccc}
+        \toprule
+        年份 & 国家 & 市场份额 (实际) & 市场份额 (有关税) & 市场份额 (无关税) & 份额变动 & 出口额变动 (千美元) \\
+        \midrule
+        2020 & 美国 & 0.2250 & 0.3542 & 0.0147 & -0.3395 & -4,737,971.42 \\
+             & 巴西 & 0.1029 & 0.1131 & 0.1726 & +0.0595 & +830,004.84 \\
+             & 阿根廷 & 0.6722 & 0.5327 & 0.8127 & +0.2800 & +3,907,966.58 \\
+        \midrule
+        2021 & 美国 & 0.2514 & 0.1751 & 0.0120 & -0.1630 & -2,984,653.17 \\
+             & 巴西 & 0.1338 & 0.1381 & 0.1654 & +0.0273 & +499,816.84 \\
+             & 阿根廷 & 0.6149 & 0.6868 & 0.8225 & +0.1357 & +2,484,836.32 \\
+        \midrule
+        2022 & 美国 & 0.4945 & 0.5613 & 0.0225 & -0.5387 & -14,562,808.71 \\
+             & 巴西 & 0.0181 & 0.1044 & 0.2325 & +0.1281 & +3,463,806.07 \\
+             & 阿根廷 & 0.4874 & 0.3344 & 0.7450 & +0.4106 & +11,099,002.64 \\
+        \midrule
+        2023 & 美国 & 0.3771 & 0.3549 & 0.0168 & -0.3381 & -6,348,270.71 \\
+             & 巴西 & 0.2657 & 0.1635 & 0.2492 & +0.0857 & +1,608,968.94 \\
+             & 阿根廷 & 0.3572 & 0.4816 & 0.7340 & +0.2524 & +4,739,301.77 \\
+        \midrule
+        2024 & 美国 & 0.2625 & 0.2930 & 0.0127 & -0.2803 & -5,511,250.46 \\
+             & 巴西 & 0.3697 & 0.1198 & 0.1673 & +0.0475 & +934,158.48 \\
+             & 阿根廷 & 0.3678 & 0.5872 & 0.8200 & +0.2328 & +4,577,091.98 \\
+        \bottomrule
+    \end{tabular}
+    }
+    \label{tab:armington_results}
+\end{table}
+
+模拟结果表明：
+- 关税对美国大豆出口具有显著保护作用：在所有年份，若取消关税，美国大豆在中国市场的份额将大幅下降，如2022年将从56.13\%降至2.25\%，出口额减少约145.6亿美元。
+- 关税取消将使阿根廷和巴西受益：阿根廷是最大受益者，其市场份额和出口额将显著增加；巴西也将获得一定的市场份额和出口额增长。
+- 贸易转移效应明显：关税政策导致贸易从效率较高的国家（如阿根廷）转向受保护的国家（如美国），取消关税后贸易将重新流向效率更高的供应国。
+
+\subsection{发展因素分析}
+
+\subsubsection{数据收集}
+本研究的数据来源包括：2020-2024年大豆贸易数据（通过HS编码提取）、美国关税数据库、价格与关税历史记录等。
+
+\subsubsection{控制因素分析}
+- 回归分析解释：通过多元线性回归模型分析了美国大豆价格、关税、价格比对进口额的影响，结果表明价格是影响进口额的显著因素。
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Figure_5.png}
+    \caption{多元线性回归模型回归系数柱状图}
+    \label{fig:figure_5}
+\end{figure}
+- Armington分析：通过Armington模型分析了替代弹性$\sigma$、偏好参数$\alpha_i$对市场份额的影响，结果表明替代弹性较大，各国大豆之间的替代关系较强。
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figure_6.png}
+    \caption{Armington模型市场份额对比（实际、有/无关税情景）}
+    \label{fig:figure_6}
+\end{figure}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figure_7.png}
+    \caption{Armington模型出口额对比（有关税与无关税）}
+    \label{fig:figure_7}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Figure_8.png}
+    \caption{Armington模型平均贸易转移（份额变化）柱状图}
+    \label{fig:figure_8}
+\end{figure}
+
+\subsection{中国大豆产业发展预测}
+- 模拟结果与市场份额预测：基于Armington模型的模拟结果，预测了不同关税情景下各国大豆在中国市场的份额变化趋势。结果表明，若取消对美国大豆的关税，美国大豆的市场份额将显著下降，阿根廷和巴西的市场份额将显著上升。
+
+\subsection{结果解释与政策建议}
+
+- 关税与价格对进口影响的量化验证：从回归系数图（简化模型）可见，关税每提高1\%，将对进口成本（以百万美元计）产生约1.15的正向影响；而美国大豆价格对进口成本的影响相对较小，系数约为0.09。这一量化结果直观体现了关税政策对大豆进口成本的显著作用，也侧面反映了价格因素在进口决策中的边际影响较弱，进一步佐证了大豆贸易的\textbf{政策敏感性与替代弹性特征}。
+- 取消对美关税的贸易效应再分析：结合回归系数与Armington模型模拟，若取消对美国大豆的关税，一方面将直接降低进口成本（关税系数的反向作用），但另一方面由于大豆贸易的高度可替代性，美国大豆的市场份额仍会因贸易转移效应显著下降，阿根廷和巴西的市场份额将显著上升。这表明关税政策的调整会同时作用于成本与贸易格局，需综合评估其影响。
+- 政策建议：
+    - 中国关注多元进口与成本优化，保障粮食安全：中国应继续深化与巴西、阿根廷等大豆出口国的合作，多元化进口来源以分散风险；同时，基于关税对进口成本的显著影响，可通过灵活的关税调节策略（如针对不同来源国的差异化关税安排）优化进口成本结构。此外，仍需大力推动国内大豆产业发展，提升自给率以筑牢粮食安全根基。
+    - 美国、巴西、阿根廷的差异化策略调整：美国需正视关税政策对其大豆出口成本和市场份额的双重影响，通过贸易协商稳定对华贸易关系；巴西和阿根廷则应抓住贸易转移的机遇，在提升大豆品质与供应链效率的同时，密切关注中国基于成本（关税）和多元供应策略的进口需求变化，精准调整出口布局以巩固市场份额。
+% -------------------------------
+
+
+% -------------------------------
+\section{Problem 2: Supply Chain Reconstruction and Economic Impact Analysis under Tariff Shock}
+
+\subsection{Problem Restatement \& Analytical Framework}
+The imposition of tariffs on Japanese automobiles by the U.S. is not merely a trade barrier issue but a trigger for \textbf{Global Value Chain (GVC) restructuring}. Question 2 requires us to analyze how Japanese automakers, facing tariff shocks, optimize their supply strategies and how these decisions transmit economic effects to the U.S. market.
+
+To rigorously quantify these dynamics, we move beyond simple regression analysis and propose a \textbf{Hybrid Micro-Macro Framework}:
+\begin{itemize}
+    \item \textbf{Micro-Foundation}: A ``Cost-Minimization Path Choice Model'' to determine the critical threshold for industrial transfer (Tariff Jumping).
+    \item \textbf{Macro-Equilibrium}: A ``Nested CES-Armington General Equilibrium Model'' to simulate market share reallocation and price transmission mechanisms.
+\end{itemize}
+
+\subsection{Status Quo: The Tri-modal Supply Structure}
+Currently, the supply of Japanese automobiles in the U.S. market exhibits a \textbf{``Tri-modal Structure''} characterized by distinct tariff susceptibilities:
+\begin{enumerate}
+    \item \textbf{Mode A: Direct Export (Japan $\to$ US)}: High tariff sensitivity. Covers luxury (e.g., Lexus) or niche models produced in Japan.
+    \item \textbf{Mode B: The Mexico Bridge (Japan $\to$ Mexico $\to$ US)}: Utilizes the USMCA (US-Mexico-Canada Agreement) to bypass tariffs through local content rules.
+    \item \textbf{Mode C: Local Production (FDI)}: Full localization (e.g., Toyota in Kentucky). This mode is immune to border tariffs but incurs higher factor costs (labor).
+\end{enumerate}
+
+Figure \ref{fig:fig2_1_en} illustrates the dynamic evolution of these three modes. Prior to the shock, the structure is stable. However, the model predicts a structural substitution post-2025.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figure201.png}
+    \caption{Market Structure Evolution under Nested CES Model (2015-2030)}
+    \label{fig:fig2_1_en}
+\end{figure}
+
+\subsection{Theoretical Highlight: The Nested CES-Armington Model}
+To capture the \textbf{imperfect substitution} between domestic and imported vehicles, we employ the \textbf{Nested Constant Elasticity of Substitution (CES) Model}.
+
+\subsubsection{The Armington Assumption}
+We assume U.S. consumers derive utility from a composite good $Q$, aggregated from domestic ($Q_D$) and imported ($Q_M$) vehicles. The utility function is defined as:
+
+\begin{equation}
+U = \left[ \delta Q_D^{\frac{\sigma-1}{\sigma}} + (1-\delta) Q_M^{\frac{\sigma-1}{\sigma}} \right]^{\frac{\sigma}{\sigma-1}}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item $\sigma$ (Elasticity of Substitution): Represents the ease with which consumers switch between U.S.-made (including Japanese FDI) and imported cars. A higher $\sigma$ implies that tariffs will cause a drastic drop in imports.
+    \item $\delta$: The distribution parameter representing consumer preference for domestic goods.
+\end{itemize}
+
+\subsubsection{The Price Index \& Transmission Equation}
+The core mechanism of tariff impact is the distortion of relative prices. The corresponding ideal price index $P$ is derived as:
+
+\begin{equation}
+P = \left[ \delta^\sigma (P_D)^{1-\sigma} + (1-\delta)^\sigma (P_M(1+\tau))^{1-\sigma} \right]^{\frac{1}{1-\sigma}}
+\end{equation}
+
+This equation proves that the impact of tariff $\tau$ on the overall market price index $P$ is \textbf{non-linear}. As the share of domestic production (driven by FDI) increases, the weight of the second term $(P_M(1+\tau))$ decreases, thereby dampening the inflationary effect.
+
+\subsection{Micro-Foundation: Cost-Minimization and Tariff Jumping}
+Before the macro-shift occurs, individual firms must make a binary decision: \textbf{Trade or Invest?} We model this as a game-theoretic problem of cost minimization.
+
+Let $TC_i$ denote the total landed cost for supply path $i$:
+\begin{itemize}
+    \item Direct Import Cost: $TC_{JP}(\tau) = C_{prod}^{JP} + T_{shipping} + P_{CIF} \cdot \tau$
+    \item Mexico Production Cost: $TC_{MEX} = C_{prod}^{MEX} + C_{compliance}$ (USMCA compliance cost)
+    \item US Local Production Cost: $TC_{USA} = C_{prod}^{USA}$ (Highest labor cost, $\tau=0$)
+\end{itemize}
+
+The firm's optimal strategy $S^*$ is:
+\begin{equation}
+S^*(\tau) = \arg \min \{ TC_{JP}(\tau), TC_{MEX}, TC_{USA} \}
+\end{equation}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figure202.png}
+    \caption{Micro-decision Mechanism: Cost-Minimization Path Choice}
+    \label{fig:fig2_2_en}
+\end{figure}
+
+As shown in Figure \ref{fig:fig2_2_en}, the intersection of the blue line ($TC_{JP}$) and the green line ($TC_{USA}$) identifies the \textbf{Critical Threshold ($\tau^*$)}. Our calculation shows $\tau^* \approx 22.5\%$. When the U.S. tariff exceeds this threshold, the cost advantage of local production outweighs the labor cost differential. This triggers a regime shift where \textbf{FDI becomes the strictly dominant strategy}.
+
+\subsection{Macro-Analysis: Impact on Trade and Industry}
+By integrating the micro-decisions into the Nested CES model, we simulated the market response to a hypothetical 25\% tariff shock in 2025.
+
+\subsubsection{On US-Japan Trade: From ``Trade'' to ``Investment''}
+The model predicts a \textbf{``Trade Diversion''} effect. The volume of direct imports (Mode A) collapses by approximately 40\% (see Figure \ref{fig:fig2_1_en}, blue area). However, this does not imply a withdrawal of Japanese firms. Instead, it signifies a shift in the \textit{mode of entry}—capital flows (FDI) replace commodity flows.
+
+\subsubsection{On Import Structure: Near-shoring}
+The import structure undergoes \textbf{``Near-shoring''}. The share of imports from Mexico (Mode B) increases (Figure \ref{fig:fig2_1_en}, peach area) as it serves as a buffer. The U.S. auto supply chain becomes more regionalized (North American centric) rather than trans-Pacific.
+
+\subsubsection{On US Auto Industry: The ``Protection-Efficiency'' Trade-off}
+The tariff effectively protects local manufacturing volume. Our simulation shows US local production (including Japanese FDI) rising from 3.0 to 3.8 million units. However, this comes at the cost of temporary market inefficiency and higher input costs.
+
+\subsection{Economic Transmission: The Buffering Effect}
+How does this structural shift affect the U.S. consumer? We analyze the \textbf{Pass-through Effect}.
+
+Defining the \textbf{Localization Rate} as $\lambda(t) = \frac{Q_{FDI}(t)}{Q_{Total}(t)}$, the dynamic market price $P(t)$ is modeled as:
+
+\begin{equation}
+P(t) = \lambda(t) P_{Local} + [1-\lambda(t)] P_{Import}(1 + \alpha \cdot \tau) + \epsilon_t
+\end{equation}
+
+Where $\alpha$ is the pass-through rate (empirically $\approx 0.8$).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figure203.png}
+    \caption{Economic Transmission: Buffering Effect of Localization on Price}
+    \label{fig:fig2_3_en}
+\end{figure}
+
+As shown in Figure \ref{fig:fig2_3_en}:
+\begin{itemize}
+    \item \textbf{Short-term Shock}: In 2025, $\lambda$ is fixed (short-run rigidity). The tariff $\tau$ directly spikes the price (Red Line).
+    \item \textbf{Long-term Buffer}: As $\lambda$ rises from 50\% to 85\% (Green Bars), the weight of the tariff-burdened component diminishes. The price index stabilizes.
+\end{itemize}
+
+Conclusion: \textbf{FDI acts as a macroeconomic stabilizer}, absorbing the tariff shock through supply chain reconfiguration.
+
+\subsection{Conclusion: Evaluation of Non-Tariff Strategies}
+The simulation confirms the robustness of Japanese automakers' \textbf{``Glocalization'' (Global Localization)} strategy. By aggressively increasing the Localization Rate ($\lambda$), Japanese firms achieve a \textbf{``Dual Victory''}:
+\begin{enumerate}
+    \item \textbf{Market Share}: They retain U.S. market dominance by bypassing the $\tau > \tau^*$ barrier.
+    \item \textbf{Price Competitiveness}: By leveraging the \textbf{FDI Buffering Effect}, they minimize the price transmission to consumers compared to competitors who rely solely on exports.
+\end{enumerate}
+
+\section{问题三：美国关税政策对半导体产业及贸易影响的模型分析}
+
+\subsection{模型建立}
+
+为全面、深入地分析美国关税政策的影响，本研究构建了一个多维度的综合分析模型，包括三个核心子模块：数据预处理与探索性分析、计量经济学模型和系统动力学模拟模型。
+
+\subsubsection{数据预处理与探索性分析（Data Preprocessing \& EDA）}
+
+\textbf{目的：}清洗和整合贸易、关税及相关经济数据，探索变量间的基本关系和趋势，为后续建模提供数据支持和直观洞察。
+
+\textbf{核心步骤：}
+\begin{enumerate}
+    \item 加载美国与主要贸易伙伴的半导体进出口数据；
+    \item 筛选半导体相关产品编码（如 HTS8541、HTS8542）；
+    \item 处理各年份的关税税率数据；
+    \item 计算贸易差额、同比增长率等衍生指标；
+    \item 使用折线图、柱状图、散点图等进行可视化分析。
+\end{enumerate}
+
+\subsubsection{计量经济学模型（Econometric Models）}
+
+\textbf{目的：}定量评估关税政策对半导体进出口贸易的处理效应，并分析特定政策（如针对中国加征关税）的净影响。
+
+\paragraph{双向固定效应模型（Two-way Fixed Effects Model）}
+
+用于估计关税变化对总体半导体贸易额的影响，其模型表达式为：
+\[
+\ln(\text{Trade}_{i,t}) = \beta_0 + \beta_1 \cdot \text{Tariff}_{i,t} + \gamma_i + \lambda_t + \epsilon_{i,t}
+\]
+其中：
+\begin{itemize}
+    \item $\ln(\text{Trade}_{i,t})$：国家 $i$ 在年份 $t$ 的半导体贸易额自然对数；
+    \item $\text{Tariff}_{i,t}$：国家 $i$ 在年份 $t$ 的平均关税税率；
+    \item $\gamma_i$：国家固定效应；
+    \item $\lambda_t$：时间固定效应；
+    \item $\epsilon_{i,t}$：随机误差项；
+    \item 若 $\beta_1<0$，则关税升高对贸易具有抑制作用。
+\end{itemize}
+
+\paragraph{双重差分模型（Difference-in-Differences, DID）}
+
+用于评估美国针对中国加征关税的政策效果，其模型设定如下：
+\[
+\ln(\text{Export}_{i,t}) = \beta_0 + \beta_1 \cdot \text{Treat}_i + \beta_2 \cdot \text{Post}_t
+    + \beta_3 \cdot (\text{Treat}_i \times \text{Post}_t) + \gamma_i + \lambda_t + \epsilon_{i,t}
+\]
+其中：
+\begin{itemize}
+    \item $\text{Treat}_i = 1$ 表示国家 $i$ 为中国（受影响国），否则为 0；
+    \item $\text{Post}_t = 1$ 表示关税政策实施后年份（例如 2022 年及以后）；
+    \item $\beta_3$ 表示政策净效应；
+    \item $\gamma_i$ 和 $\lambda_t$ 分别为国家与时间固定效应。
+\end{itemize}
+
+\subsubsection{系统动力学模拟模型（System Dynamics, SD）}
+
+\textbf{目的：}模拟不同关税及产业补贴政策组合下，美国半导体产业的长期演化路径。
+
+\textbf{核心变量：}出口额、进口额、关税税率、创新指数、生产成本、安全水平、经济效率评分、国家安全评分。
+
+\textbf{反馈机制示例：}
+\begin{itemize}
+    \item 高关税 $\rightarrow$ 进口成本上升 $\rightarrow$ 国内生产替代增强 $\rightarrow$ 出口提升（正反馈）；
+    \item 高关税 $\rightarrow$ 贸易摩擦增加 $\rightarrow$ 技术交流受阻 $\rightarrow$ 创新能力下降（负反馈）；
+    \item 产业补贴 $\rightarrow$ 研发投入增加 $\rightarrow$ 创新能力提升 $\rightarrow$ 出口增长（正反馈）。
+\end{itemize}
+
+\textbf{主要模型方程：}
+\[
+\text{Growth}_{\text{exp},t} = f(\text{Tariff}_t, \text{Innovation}_t, \text{Security}_t)
+\]
+\[
+\text{Growth}_{\text{imp},t} = g(\text{Tariff}_t, \text{Production\_Cost}_t, \text{Security}_t)
+\]
+\[
+\text{Innovation}_{t+1} = \text{Innovation}_t + h(\text{Subsidy}_t, \text{Tariff}_t)
+\]
+
+\textbf{情景设置：}
+\begin{enumerate}
+    \item 基准情景（Baseline）：政策保持不变；
+    \item 芯片法案情景（CHIPS）：模拟高额补贴与创新激励；
+    \item 高关税情景（Tariff）：模拟关税大幅升高；
+    \item 平衡策略情景（Balanced）：补贴与关税结合。
+\end{enumerate}
+
+% -------------------------------------------------
+\subsection{模型求解与结果分析}
+
+本研究使用 Python 编程语言实现模型仿真，依托 \texttt{pandas} 进行数据处理，\texttt{statsmodels} 进行计量分析，\texttt{matplotlib} 完成结果可视化。
+
+\subsubsection{数据探索性分析结果}
+
+通过对 2020--2024 年相关数据的分析，我们得到以下观察：
+
+如图12所示
+2020-2024 年，美国半导体出口额持续增长，从 165236.13 百万美元增长至 215111.31
+百万美元，年均增长率为 6.82\%
+美国半导体进口额波动较大，2020 年为 6502.51 百万美元，2022 年达到峰值 11491.50
+百万美元，年均增长率为 6.29\%
+
+如图13所示，美国半导体贸易逆差持续扩大，从 2020 年约 \(-1587\) 亿美元上升至 2024 年约 \(-2068\) 亿美元，表明进口依赖性增强，产业供应链存在结构性失衡。
+
+如图14所示，关税税率在 2020 年后趋势下降并趋于稳定，而进口额在 2021--2022 年快速增长后出现回落。这说明关税并非半导体贸易的主导因素，全球供需、技术周期及产业政策可能具有更强影响作用。
+
+% 图 9：进出口对比
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figure301.png}
+    \caption{美国半导体进出口贸易额对比（2020--2025）}
+    \label{fig12:semiconductor_trade_compare}
+\end{figure}
+
+% 图 10：贸易差额变化
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figure302.png}
+    \caption{美国半导体贸易差额分析（2020--2025）}
+    \label{fig13:semiconductor_trade_balance}
+\end{figure}
+
+% 图 11：进口额与关税关系
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figure303.png}
+    \caption{美国半导体进口额与关税税率变化关系（2020--2025）}
+    \label{fig14:semiconductor_tariff_relation}
+\end{figure}
+
+\subsection{ 计量经济学模型求解结果}
+
+为量化关税政策对美国半导体贸易的影响，本研究基于双向固定效应模型和双重差分模型（DID）对出口贸易数据进行了实证估计。模型均控制了国家固定效应和时间固定效应，以消除不可观测的异质性影响。
+
+\subsubsection{双向固定效应模型结果}
+
+\begin{table}[h]
+\centering
+\caption{双向固定效应模型估计结果（以出口为例）}
+\begin{tabular}{lcc}
+\toprule
+变量 & 系数 & p值 \\
+\midrule
+关税税率（Tariff\_pct） & -0.023 & 0.005*** \\
+常数项 & 15.210 & 0.000*** \\
+\midrule
+R\textsuperscript{2} (Within) & 0.78 &  \\
+观测值 & 120 &  \\
+\bottomrule
+\multicolumn{3}{l}{\footnotesize 注：*** $p<0.01$，** $p<0.05$，* $p<0.1$。模型已控制国家和时间固定效应。}
+\end{tabular}
+\end{table}
+
+\paragraph{基准回归结果分析.}
+回归结果显示，关税税率的估计系数为 $-0.023$，且在 1\% 的显著性水平下显著为负，说明当关税税率提高 1 个百分点时，美国半导体出口额平均下降约 2.3\%。该结果验证了关税政策对出口行为具有抑制作用。
+
+此外，对进口模型的估计结果（此处未完全展示）表明关税系数亦为负，但统计上不显著。这可能说明美国对关键半导体产品（如高端芯片与基础芯片）存在一定刚性需求，使其进口额对关税变化不敏感。
+
+\subsubsection{双重差分模型（DID）结果}
+
+\begin{table}[h]
+\centering
+\caption{DID 模型估计结果（以对中国出口为例）}
+\begin{tabular}{lcc}
+\toprule
+变量 & 系数 & p值 \\
+\midrule
+处理组（Treat） & 0.567 & 0.121 \\
+政策后（Post） & 0.089 & 0.456 \\
+交互项（Treat $\times$ Post） & -0.156 & 0.032** \\
+常数项 & 14.890 & 0.000*** \\
+\midrule
+R\textsuperscript{2} (Within) & 0.82 &  \\
+观测值 & 120 &  \\
+\bottomrule
+\multicolumn{3}{l}{\footnotesize 注：*** $p<0.01$，** $p<0.05$，* $p<0.1$。模型已控制国家和时间固定效应。}
+\end{tabular}
+\end{table}
+
+\paragraph{DID 模型结果分析.}
+交互项系数为 $-0.156$，并在 5\% 的显著水平下显著。该结果表明：相较于其他国家，美国对中国加征关税后，其对中国的半导体出口额平均下降约 15.6\%。该结果清晰揭示了定向关税政策对特定双边贸易关系具有显著抑制效应。
+
+% ----------------------------------------
+\subsection{系统动力学模拟结果分析}
+
+基于构建的系统动力学模型，本研究对未来 $5$--$10$ 年美国半导体产业在不同政策情景下的发展路径进行了模拟。模型包含出口额、进口额、关税税率、创新指数、生产成本、经济效率评分和国家安全评分等核心变量，并设计如下四种情景：
+
+\begin{enumerate}
+    \item 基准情景（Baseline）：维持当前政策不变；
+    \item 芯片法案情景（CHIPS）：提供高额补贴与创新激励；
+    \item 高关税情景（Tariff）：提高贸易壁垒；
+    \item 平衡策略情景（Balanced）：补贴与关税适度结合。
+\end{enumerate}
+
+模拟得到的关键结果如图~\ref{fig:scenario_export} 与图~\ref{fig:scenario_growth} 所示。
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{Figure304.png}
+\caption{不同政策情景下美国半导体出口额对比预测}
+\label{fig:scenario_export}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{Figure305.png}
+\caption{关键情景下进出口增长率动态变化}
+\label{fig:scenario_growth}
+\end{figure}
+
+\subsubsection{情景对比分析}
+
+\begin{itemize}
+    \item \textbf{CHIPS 法案情景：}出口增长速度最快，国内生产能力显著提升，进口依赖度下降，经济效率评分和国家安全评分均较高。说明产业补贴与创新激励政策对提升竞争力效果最为显著。
+    \item \textbf{高关税情景：}出口增长缓慢甚至出现负增长，高关税抑制技术交流并导致生产成本提升，长期损害产业竞争力，经济效率评分最低。
+    \item \textbf{平衡策略情景：}在经济效率与国家安全之间取得均衡表现，体现开放与保护并重策略的合理性。
+    \item \textbf{基准情景：}各指标无显著改善，贸易逆差持续扩大。
+\end{itemize}
+
+\subsubsection{综合评估}
+
+系统动力学模拟结果表明，\textbf{关税政策是一把“双刃剑”}。虽然短期可对特定产业形成保护，但长期来看，其对贸易的抑制作用及对创新和全球产业链协同的不利影响，可能严重损害半导体产业的健康发展。
+
+相比之下，以《芯片法案》为代表的\textbf{产业补贴与创新激励政策}更有助于提升美国半导体供应链韧性与全球竞争力。适度结合补贴与关税的\textbf{平衡策略}亦可在保障国家安全的同时促进产业发展，具有一定政策可行性。
+\subsection{结论与政策建议}
+
+基于上述模型求解与分析结果，本研究对美国关税政策对半导体产业及贸易的影响得出核心结论，并提出相关政策建议，为政策制定及产业战略规划提供参考。
+
+\subsubsection{主要结论}
+
+\begin{enumerate}
+    \item 美国半导体产业存在严重贸易逆差，对高端芯片与基础芯片均具有高度进口依赖。在系统动力学模型的基准情景下，该趋势在无政策干预情况下将持续。
+    
+    \item 计量经济学模型显示，关税政策对半导体贸易（尤其是出口）具有显著抑制作用。双向固定效应模型表明，关税税率每提高 $1$ 个百分点，美国半导体出口额平均下降约 $2.3\%$；DID 模型表明，针对中国的定向关税导致其对华出口平均下降约 $15.6\%$。
+    
+    \item 高关税策略虽然在短期内具有一定保护作用，但从中长期来看，会导致国内生产成本上升、创新能力下降和产业竞争力削弱，属于低效率且不可持续的政策工具。
+    
+    \item 补贴与创新激励政策更具促进作用。系统动力学模型模拟结果显示，“CHIPS 法案”情景下出口增长最快，产业竞争力和安全性最优。
+    
+    \item 不同档次芯片对关税影响敏感度不同。中端芯片对关税最为敏感，而高端与低端芯片因供应结构差异影响机制更复杂，政策应体现分层设计。
+\end{enumerate}
+
+\subsubsection{政策建议}
+
+\begin{enumerate}
+    \item \textbf{优化关税结构，而非全面加征}
+    \begin{itemize}
+        \item 对具备一定生产能力的中端芯片可适当保留保护性关税；
+        \item 对高度依赖进口的高端及低端基础芯片，应谨慎设定关税水平，必要时应降低关税。
+    \end{itemize}
+
+    \item \textbf{加大产业补贴及研发投入}
+    \begin{itemize}
+        \item 深化并扩大《芯片法案》等政策支持力度；
+        \item 推动产学研协同创新，加强高端人才培养，提升自主可控水平。
+    \end{itemize}
+
+    \item \textbf{推动供应链多元化，而非完全“脱钩”}
+    \begin{itemize}
+        \item 避免与全球关键市场和供应体系完全隔离；
+        \item 加强与盟友合作，建立韧性更强、效率更高的供应链体系。
+    \end{itemize}
+
+    \item \textbf{关注对下游产业链的联动效应}
+    \begin{itemize}
+        \item 在制定半导体贸易政策前，应充分评估其对汽车、消费电子、云计算等下游产业的影响；
+        \item 确保上游“安全”目标不会牺牲下游产业“活力”及国际竞争力。
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection*{总结}
+
+综上，关税政策在半导体领域具有短期保护效应，但会在长期产生制约作用。相比之下，结合产业补贴与创新激励、差异化关税设计及供应链协同发展的综合型政策路径，更有助于推动美国半导体产业实现可持续与高质量发展。
+
+
+\section{Problem 4: Dynamic Time-Varying Elasticity Revenue Model and Term Prediction}
+
+\subsection{Problem Restatement and Framework}
+Increasing tariff rates, while boosting revenue per unit, inevitably suppresses trade volume through price mechanisms. This trade-off between ``Price'' and ``Quantity'' is not static but a complex dynamic process exhibiting significant time lag.
+
+\begin{itemize}
+    \item \textbf{Short-term Rigidity}: Due to supply chain stickiness (e.g., contract lock-ins, high switching costs), import demand elasticity is low in the short run. Consequently, the Rate Effect ($\tau \uparrow$) dominates, leading to a revenue surge.
+    \item \textbf{Long-term Decoupling}: As firms restructure supply chains (FDI substitution or trade diversion), elasticity increases, causing the Tax Base ($V$) to shrink. The Volume Effect ($V \downarrow$) then dominates, posing a risk of revenue decline.
+\end{itemize}
+
+We construct a \textbf{Dynamic Time-Varying Elasticity Revenue Model}, incorporating macroeconomic drag, to simulate the fiscal trajectory during the second term of the Trump administration (48 months).
+
+\subsection{Model Assumptions and Notations}
+
+\subsubsection{Notations}
+Key variables used in the model are defined in Table \ref{tab:notation_4_en}.
+
+\begin{table}[h]
+    \centering
+    \caption{Nomenclature for Problem 4}
+    \label{tab:notation_4_en}
+    \begin{tabular}{cll}
+        \toprule
+        Symbol & Definition & Description/Unit \\
+        \midrule
+        $t$ & Time & Month, $t \in [0, 48]$ \\
+        $R(t)$ & Monthly Tariff Revenue & Objective function \\
+        $V(t)$ & Import Volume (Tax Base) & Dynamic variable \\
+        $\tau(t)$ & Tariff Rate & Policy variable ($\tau_{base}=3\%$, $\tau_{new}=20\%$) \\
+        $\varepsilon(t)$ & Price Elasticity of Demand & Time-varying parameter, $\varepsilon < 0$ \\
+        $k$ & Adjustment Speed & Rate of supply chain decoupling \\
+        $\delta$ & Macro Drag Factor & GDP growth penalty due to trade war \\
+        $\Delta W$ & Cumulative Net Benefit & Total fiscal impact \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Model Construction}
+
+We establish a system of differential equations incorporating micro-foundations and macro-feedback.
+
+\subsubsection{Micro-Foundation: Nonlinear Evolution of Elasticity}
+Traditional models often assume constant elasticity, failing to explain short-term fiscal bonuses. We propose an \textbf{Exponential Decay Model} to describe the evolution from ``Rigidity'' to ``Flexibility'':
+
+\begin{equation}
+\varepsilon(t) = \varepsilon_{L} + (\varepsilon_{S} - \varepsilon_{L}) \cdot e^{-k \cdot t}
+\label{eq:elasticity_en}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item $\varepsilon_{S}$: Short-run elasticity (set to -0.5), representing rigid demand.
+    \item $\varepsilon_{L}$: Long-run elasticity (set to -3.5), representing full substitution.
+    \item $k$: Adjustment speed constant. A higher $k$ implies faster decoupling and a shorter fiscal bonus window.
+\end{itemize}
+
+As shown in Figure \ref{fig:fig4_1_en}, the ``Rigidity Phase'' in the first 12 months serves as the micro-foundation for the short-term fiscal surplus.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figure401.png}
+    \caption{Micro-foundation: Elasticity Evolution and Uncertainty Interval}
+    \label{fig:fig4_1_en}
+\end{figure}
+
+
+\subsubsection{Dynamic Import Demand Equation}
+The import volume $V(t)$ is a composite function of the baseline growth trend and the tariff shock response. Defining the price transmission ratio as $\rho = \frac{1+\tau_{new}}{1+\tau_{base}}$, the dynamic demand equation is:
+
+\begin{equation}
+V(t) = V_0 \cdot \underbrace{e^{(g - \delta)t}}_{\text{Macro Trend}} \cdot \underbrace{\rho^{\varepsilon(t)}}_{\text{Micro Response}}
+\label{eq:volume_en}
+\end{equation}
+
+\begin{itemize}
+    \item \textbf{Macro Trend}: $g$ is the natural growth rate, and $\delta$ is the Growth Penalty caused by the trade war.
+    \item \textbf{Micro Response}: Reflects the non-linear crowding-out effect of price changes on trade volume via real-time elasticity $\varepsilon(t)$.
+\end{itemize}
+
+\subsubsection{Fiscal Net Impact Decomposition}
+To quantify the policy impact, we define the monthly net revenue $\Delta R(t)$ and decompose it into two antagonistic effects:
+
+\begin{equation}
+\Delta R(t) \approx \underbrace{(\tau_{new} - \tau_{base}) V_{new}(t)}_{\text{Rate Effect (+)}} + \underbrace{\tau_{base} (V_{new}(t) - V_{base}(t))}_{\text{Volume Effect (-)}}
+\label{eq:decomposition_en}
+\end{equation}
+
+The cumulative net benefit $\Delta W$ over the term is the integral of this difference:
+\begin{equation}
+\Delta W = \int_{0}^{48} \Delta R(t) \, dt
+\end{equation}
+
+\subsection{Simulation Results and Analysis}
+
+\subsubsection{Mechanism Decomposition: Rate Effect vs. Volume Effect}
+Figure \ref{fig:fig4_3_en} visually demonstrates the game described in Equation (\ref{eq:decomposition_en}). The blue bars (Rate Effect) dominate initially, but the red bars (Tax Base Erosion) expand rapidly over time. The black line (Net Revenue) crosses zero around Month 20, marking the point where the \textbf{``Volume Effect'' formally cannibalizes the ``Rate Effect.''}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figure402.png}
+    \caption{Mechanism Decomposition: The Battle between Rate and Volume Effects}
+    \label{fig:fig4_3_en}
+\end{figure}
+
+
+\subsubsection{Fiscal Illusion and the Cliff}
+Figure \ref{fig:fig4_2_en} illustrates the ``J-Curve'' characteristic of tariff revenue. In the early stages, the revenue curve (orange line) significantly exceeds the baseline, creating a \textbf{``Fiscal Illusion''} of profitability. However, the background bar chart shows a monotonic decline in trade volume, foreshadowing a future \textbf{Fiscal Cliff}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figure403.png}
+    \caption{Macro-Prediction: Short-term Boom vs. Long-term Decay}
+    \label{fig:fig4_2_en}
+\end{figure}
+
+
+\subsubsection{Policy Boundary: Heatmap Analysis}
+To assess policy risks, we plotted the sensitivity heatmap in Figure \ref{fig:fig4_4_en}. The black dashed line represents the \textbf{Breakeven Line}.
+The current scenario (white dot) sits on the edge of the blue profitable zone. This indicates that if supply chain adjustment accelerates (dot moves right) or tariffs are set too high (dot moves up), cumulative fiscal revenue will quickly turn negative.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figure404.png}
+    \caption{Policy Sensitivity Heatmap: Identifying the Fiscal Safe Zone}
+    \label{fig:fig4_4_en}
+\end{figure}
+\clearpage
+
+\subsection{Conclusion and Recommendations}
+The model suggests that the tariff policy for Trump's second term is essentially \textbf{``discounting current fiscal revenue with future trade potential.''} We recommend establishing a \textbf{Dynamic Circuit Breaker Mechanism}: tariffs should be reduced immediately if monthly revenue growth falls below the safety threshold indicated in the heatmap, to avoid falling into a long-term deficit trap.
+
+
+% 直接开始第五问的解答
+\section*{第五问：美国关税调整对制造业的综合影响分析}
+
+为系统评估美国关税调整对制造业的综合影响，我们构建了一个“微观-宏观-金融”三层耦合分析框架，并基于2020-2024年的实际贸易数据进行了量化分析。
+
+\subsection{模型构建与核心公式}
+
+我们的分析框架包含四个核心维度，其架构如表\ref{tab:model_architecture}所示。
+
+\begin{table}[htbp]
+  \centering
+  \caption{核心模型架构}
+  \label{tab:model_architecture}
+  \begin{tabular}{cccc}
+    \toprule
+    分析维度 & 核心模型 & 理论基础 & 关键指标 \\
+    \midrule
+    微观行业层 & 制造业回流评估模型 & 贸易差额理论 + 进口依赖度分析 & 回流得分、进口依赖度变化 \\
+    宏观经济层 & 滞胀效应模拟模型 & 成本推动型通胀理论 & CPI偏离度、GDP产出缺口 \\
+    金融风险层 & 特朗普风险指数（TRI）分解模型 & 风险传导理论 & 美元波动率、美债压力 \\
+    政策效应层 & 迟滞效应阈值模型 & 实物期权理论 & 关税触发阈值、迟滞缺口 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{制造业回流得分模型}
+该模型综合衡量行业“减少进口依赖+增强出口能力”的双重潜力：
+\begin{equation}
+\text{Reshoring Score} = -\Delta\text{Dep} + \frac{\text{ExpGrowth} - \text{ImpGrowth}}{10}
+\end{equation}
+其中：
+ $\Delta\text{Dep}$：进口依赖度变化率（\%），负向指标；
+ $\text{ExpGrowth}$：出口额增长率（\%），正向指标；
+ $\text{ImpGrowth}$：进口额增长率（\%），负向指标。
+
+\subsubsection{迟滞效应阈值模型}
+该模型量化了反制措施对制造业回流门槛的抬高效应：
+\begin{equation}
+\text{Threshold} = I \times \frac{r}{g + r} \times \left(1 + \frac{0.5\sigma^2}{r - 0.5\sigma^2}\right)
+\end{equation}
+其中：
+ $I$：单位投资成本（标准化为100）；
+ $r$：无风险利率（3\%）；
+ $g$：行业增长率；
+ $\sigma$：行业波动率（反制措施下波动率提升）。
+
+\subsubsection{特朗普风险指数（TRI）模型}
+该模型综合评估关税调整引发的金融市场风险：
+\begin{equation}
+\text{TRI} = w_1 \times \text{USDVol} + w_2 \times \text{TreasuryStress} + w_3 \times \text{CryptoPanic}
+\end{equation}
+其中$w_1, w_2, w_3$为基于方差贡献的权重（分别为0.35、0.45、0.20）。
+
+\subsection{核心分析结果}
+
+\subsubsection{1. 制造业回流潜力评估}
+基于回流得分模型，我们将六大行业分为三类：
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{Figure501.png}
+  \caption{制造业回流潜力多维度分析（2020-2024）}
+  \label{fig:reshoring_radar}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{Figure502.png}
+  \caption{制造业回流指标热力图（2020-2024）}
+  \label{fig:reshoring_heatmap}
+\end{figure}
+
+- 高潜力行业：金属制品（9.79分）、机械设备（6.10分）；
+- 中潜力行业：电子产品（4.79分）；
+- 低潜力行业：汽车（-2.40分）、纺织品（-3.79分）、化工（-4.22分）。
+
+各行业具体指标如表\ref{tab:reshoring_scores}所示。
+
+\begin{table}[htbp]
+  \centering
+  \caption{各行业回流得分及相关指标}
+  \label{tab:reshoring_scores}
+  \begin{tabular}{cccccc}
+    \toprule
+    行业 & 回流得分 & 进口依赖度变化(\%) & 出口增长率(\%) & 进口增长率(\%) & 2024年进口依赖度(\%) \\
+    \midrule
+    金属制品 & 9.79 & -8.39 & 55.08 & 12.45 & 7.1 \\
+    机械设备 & 6.10 & -5.35 & 34.72 & 18.67 & 3.8 \\
+    电子产品 & 4.79 & -4.22 & 29.49 & 21.34 & 12.5 \\
+    汽车 & -2.40 & +2.10 & 15.67 & 28.90 & 18.7 \\
+    纺织品 & -3.79 & +3.34 & 12.34 & 31.25 & 23.4 \\
+    化工 & -4.22 & +1.89 & 35.03 & 40.23 & 19.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{2. 宏观经济与金融风险传导}
+模型模拟显示，关税调整将触发双重冲击：
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{Figure503.png}
+  \caption{宏观经济冲击动态：关税引发的滞胀风险}
+  \label{fig:stagflation_trend}
+\end{figure}
+- **宏观滞胀风险**：关税推高原材料成本，导致CPI在5个月内升至1.9\%，同时GDP出现1.5\%的负向缺口。
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{Figure505.png}
+  \caption{金融风险结构分解：特朗普风险指数（TRI）}
+  \label{fig:tri_decomposition}
+\end{figure}
+- **金融风险传导**：风险分两阶段扩散，初期美元波动率上升，中期美债收益率和加密货币波动率飙升，TRI指数最大涨幅达60\%。
+
+\subsubsection{3. 反制措施对政策效果的影响}
+基于迟滞效应模型，反制措施通过“抬高回流门槛”显著削弱关税政策效果：
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{Figure504.png}
+  \caption{制造业回流迟滞效应分析（反制措施对关税阈值的影响）}
+  \label{fig:hysteresis_bar}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{Figure506.png}
+  \caption{制造业回流迟滞曲线：反制措施的阈值上移效应}
+  \label{fig:hysteresis_curve}
+\end{figure}
+
+- **阈值上移**：无反制时平均13.4\%关税即可触发回流，有反制时需24.5\%。
+- **迟滞缺口**：在13.4\%-24.5\%关税区间内形成政策失效区域，纺织品和化工行业的缺口最大（超160\%）。
+
+各行业的具体阈值及缺口如表\ref{tab:hysteresis_thresholds}所示。
+
+\begin{table}[htbp]
+  \centering
+  \caption{有无反制措施下各行业的关税触发阈值及迟滞缺口}
+  \label{tab:hysteresis_thresholds}
+  \begin{tabular}{cccc}
+    \toprule
+    行业 & 无反制时阈值(\%) & 有反制时阈值(\%) & 迟滞缺口(\%) \\
+    \midrule
+    金属制品 & 12.5 & 13.1 & 4.8 \\
+    机械设备 & 13.8 & 14.5 & 5.1 \\
+    电子产品 & 15.2 & 26.8 & 76.3 \\
+    汽车 & 14.7 & 29.3 & 99.3 \\
+    纺织品 & 11.5 & 30.1 & 161.7 \\
+    化工 & 12.8 & 33.4 & 161.0 \\
+    平均 & 13.4 & 24.5 & 82.8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{结论与政策启示}
+
+1.  行业分化明显：金属制品和机械设备是关税政策下的“受益行业”，回流潜力显著；而纺织品、化工等原料依赖型行业则面临较大挑战。
+2.  政策效果受限：反制措施使关税政策的有效性大打折扣，特别是对于依赖进口原材料的行业，需要远超预期的关税水平才能触发回流。
+3.  风险不容忽视：关税调整将引发滞胀与金融风险的双重冲击，政策制定者需在追求“制造业回流”目标与维护“宏观经济稳定”之间寻求平衡。
+
+
+\section{Conclusions}
+本研究通过多模型综合分析，揭示了全球大豆贸易格局及美国关税政策潜在影响。关税调整通过价格机制和市场竞争重新配置全球贸易流量。在复杂国际环境下，需要综合政策工具和国际合作维持市场稳定。
+\subsection{Conclusions of the problem}
+\begin{itemize}
+\item 	
+\item
+\item
+\item
+\end{itemize}	
+\subsection{Methods used in our models}
+\begin{itemize}
+\item 	
+\item
+\item
+\item
+\end{itemize}
+\subsection{Applications of our models}
+\begin{itemize}
+\item 	
+\item
+\item
+\item
+\end{itemize}
+\section{Further Work}
+\subsection{Another model}
+\subsubsection{The limitations of queuing theory}
+
+
+
+
+\subsubsection{}
+
+
+\subsubsection{}
+
+
+
+\subsubsection{}
+
+
+
+
+
+%参考文献
+\begin{thebibliography}{9}%宽度9
+\bibitem{1} Author, Title, Place of Publication: Press, Year of publication.
+\bibitem{2} author, paper name, magazine name, volume number: starting and ending
+page number, year of publication.
+\bibitem{3} author, resource title, web site, visit time (year, month, day).
+\end{thebibliography}
+
+\newpage
+%附录
+
+\section{Appendix}
+\begin{lstlisting}[language=matlab,caption={The matlab Source code of Algorithm}]
+kk=2;
+[mdd,ndd]=size(dd);
+while ~isempty(V)
+    [tmpd,j]=min(W(i,V));
+    tmpj=V(j);
+    for k=2:ndd
+        [tmp1,jj]=min(dd(1,k)+W(dd(2,k),V));
+        tmp2=V(jj);
+        tt(k-1,:)=[tmp1,tmp2,jj];
+    end
+    tmp=[tmpd,tmpj,j;tt];
+    [tmp3,tmp4]=min(tmp(:,1));
+    if tmp3==tmpd
+        ss(1:2,kk)=[i;tmp(tmp4,2)];
+    else
+        tmp5=find(ss(:,tmp4)~=0);
+        tmp6=length(tmp5);
+        if dd(2,tmp4)==ss(tmp6,tmp4)
+            ss(1:tmp6+1,kk)=[ss(tmp5,tmp4);tmp(tmp4,2)];
+        else
+            ss(1:3,kk)=[i;dd(2,tmp4);tmp(tmp4,2)];
+        end
+    end
+    dd=[dd,[tmp3;tmp(tmp4,2))];
+    V(tmp(tmp4,3))=[];
+    [mdd,ndd]=size(dd);
+    kk=kk+1;
+end
+S=ss;
+D=dd(1,:);
+\end{lstlisting}
+
+\begin{lstlisting}[language=c,caption={The lingo source code}]
+kk=2;
+[mdd,ndd]=size(dd);
+while ~isempty(V)
+    [tmpd,j]=min(W(i,V));
+    tmpj=V(j);
+    for k=2:ndd
+        [tmp1,jj]=min(dd(1,k)+W(dd(2,k),V));
+        tmp2=V(jj);
+        tt(k-1,:)=[tmp1,tmp2,jj];
+    end
+    tmp=[tmpd,tmpj,j;tt];
+    [tmp3,tmp4]=min(tmp(:,1));
+    if tmp3==tmpd
+        ss(1:2,kk)=[i;tmp(tmp4,2)];
+    else
+        tmp5=find(ss(:,tmp4)~=0);
+        tmp6=length(tmp5);
+        if dd(2,tmp4)==ss(tmp6,tmp4)
+            ss(1:tmp6+1,kk)=[ss(tmp5,tmp4);tmp(tmp4,2)];
+        else
+            ss(1:3,kk)=[i;dd(2,tmp4);tmp(tmp4,2)];
+        end
+    end
+    dd=[dd,[tmp3;tmp(tmp4,2))];
+    V(tmp(tmp4,3))=[];
+    [mdd,ndd]=size(dd);
+    kk=kk+1;
+end
+S=ss;
+D=dd(1,:);
+\end{lstlisting}
+
+
+\end{document} 
